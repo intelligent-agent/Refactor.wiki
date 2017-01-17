@@ -39,15 +39,15 @@ Now that the base image has been written and booted off of we can continue to pr
  If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
  If using wireless BeagleBone you will need to connect to the wireless access point:
 
- 3.2.1 Turn on wireless adapter:
+3.2.1 Turn on wireless adapter:
 
 `ifconfig wlan0`
 
- 3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
+3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
 
 `iwconfig wlan0 essid <wireless-name> key <wireless-password>`
 
- 3.2.3 Request a DHCP lease from wireless connection:
+3.2.3 Request a DHCP lease from wireless connection:
 
 `dhclient wlan0`
 
@@ -79,15 +79,15 @@ After running the Ubuntu prep and having rebooted we need to run the Kamikaze in
  If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
  If using wireless BeagleBone you will need to connect to the wireless access point:
 
- 3.2.1 Turn on wireless adapter:
+3.2.1 Turn on wireless adapter:
 
 `ifconfig wlan0`
 
- 3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
+3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
 
 `iwconfig wlan0 essid <wireless-name> key <wireless-password>`
 
- 3.2.3 Request a DHCP lease from wireless connection:
+3.2.3 Request a DHCP lease from wireless connection:
 
 `dhclient wlan0`
 
