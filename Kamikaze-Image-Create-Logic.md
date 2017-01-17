@@ -41,15 +41,11 @@ Now that the base image has been written and booted off of we can continue to pr
 
 3.2.1 Turn on wireless adapter:
 
-`ifconfig wlan0`
+`nmcli radio wifi on`
 
-3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
+3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'password <wireless-password>' at the end of the command:
 
-`iwconfig wlan0 essid <wireless-name> key <wireless-password>`
-
-3.2.3 Request a DHCP lease from wireless connection:
-
-`dhclient wlan0`
+`nmcli d wifi connect <wireless-ssid> password <wireless-password> ifname wlan0`
 
 4. Clone the Kamikaze2 git repo:
 
@@ -81,15 +77,11 @@ After running the Ubuntu prep and having rebooted we need to run the Kamikaze in
 
 3.2.1 Turn on wireless adapter:
 
-`ifconfig wlan0`
+`nmcli radio wifi on`
 
-3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
+3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'password <wireless-password>' at the end of the command:
 
-`iwconfig wlan0 essid <wireless-name> key <wireless-password>`
-
-3.2.3 Request a DHCP lease from wireless connection:
-
-`dhclient wlan0`
+`nmcli d wifi connect <wireless-ssid> password <wireless-password> ifname wlan0`
 
 4. Start script to setup and install Kamikaze and related components:
 
