@@ -109,11 +109,16 @@ This will clone the currently running eMMC drive to SD card as a flashable/resto
 
 `/opt/scripts/tools/eMMC/beaglebone-black-make-microSD-flasher-from-eMMC.sh`
 
+5. Once this script completes the BeagleBone will shut down.
+
+6. Eject the SD card to prevent accidentally flashing the eMMC on BeagleBone startup.
+
+7. Press POWER to start the BeagleBone back up.
 
 ## Clone Image from SD to Compressed File for Distribution
 This will clone the image created on SD card from the previous section to an USB thumb drive.
 
-1. Make sure you have the SD card still inserted from the previous section.
+1. Make sure you have the SD card inserted from the previous section.
 
 2. Insert a FAT formatted thumb drive into the USB port.
 
