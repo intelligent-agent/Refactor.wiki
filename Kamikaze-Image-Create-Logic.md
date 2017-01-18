@@ -85,11 +85,19 @@ After running the Ubuntu prep and having rebooted we need to run the Kamikaze in
 
 3.2.1 Turn on wireless adapter:
 
-`nmcli radio wifi on`
+`ifconfig wlan0 up`
 
-3.2.2 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'password <wireless-password>' at the end of the command:
+3.2.2 Scan wireless for available access points(essid)
 
-`nmcli d wifi connect <wireless-ssid> password <wireless-password> ifname wlan0`
+`iwlist wlan0 scanning | grep ESSID:`
+
+3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key s:<wireless-password>' at the end of the command:
+
+`iwconfig wlan0 essid <wireless-ssid> key s:<wireless-password>`
+
+3.2.4 Request an DHCP lease:
+
+`dhclient wlan0`
 
 4. Start script to setup and install Kamikaze and related components:
 
