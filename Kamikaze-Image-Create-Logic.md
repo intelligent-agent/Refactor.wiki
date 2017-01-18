@@ -140,7 +140,7 @@ This will clone the image created on SD card from the previous section to an USB
 
 2. Sudo up to root, password is 'temppwd':
 
-`sudo -i`
+```sudo -i```
 
 3. Make sure you have the SD card inserted from the previous section.
 
