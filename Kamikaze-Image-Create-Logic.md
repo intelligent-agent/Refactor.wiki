@@ -47,9 +47,13 @@ Now that the base image has been written and booted off of we can continue to pr
 
 `iwlist wlan0 scanning | grep ESSID:\"`
 
-3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'password <wireless-password>' at the end of the command:
+3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
 
-`nmcli d wifi connect <wireless-ssid> password <wireless-password> ifname wlan0`
+`iwconfig wlan0 essid <wireless-ssid> key <wireless-password>`
+
+3.2.4 Request an DHCP lease:
+
+`dhclient wlan0`
 
 4. Clone the Kamikaze2 git repo:
 
