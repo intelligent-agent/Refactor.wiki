@@ -45,11 +45,11 @@ Now that the base image has been written and booted off of we can continue to pr
 
 3.2.2 Scan wireless for available access points(essid)
 
-`iwlist wlan0 scanning | grep ESSID:\"`
+`iwlist wlan0 scanning | grep ESSID:`
 
-3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key <wireless-password>' at the end of the command:
+3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key s:<wireless-password>' at the end of the command:
 
-`iwconfig wlan0 essid <wireless-ssid> key <wireless-password>`
+`iwconfig wlan0 essid <wireless-ssid> key s:<wireless-password>`
 
 3.2.4 Request an DHCP lease:
 
