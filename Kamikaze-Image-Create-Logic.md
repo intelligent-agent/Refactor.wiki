@@ -5,7 +5,7 @@ This wiki page is intended to explain the overall logic and any gotchas related 
 ## Initial BeagleBoard Setup
 This section covers the very initial steps of writing out a base clean image to the BeagleBone.
 
-1. Download base image from [HERE](https://rcn-ee.com/rootfs/2017-01-13/flasher/BBB-eMMC-flasher-ubuntu-16.04.1-console-armhf-2017-01-13-2gb.img.xz)
+1. Download base image from [HERE](https://rcn-ee.com/rootfs/2017-01-13/microsd/bone-ubuntu-16.04.1-console-armhf-2017-01-13-2gb.img.xz)
 
 2. Download [ETCHER](https://etcher.io/) and install.
 
@@ -15,13 +15,9 @@ This section covers the very initial steps of writing out a base clean image to 
 
 5. Press and hold down S2 button(on top of board near SD card socket)
 
-6. While holding S2, press POWER button or insert power cable
+6. While holding S2, press POWER button or insert power cable/usb
 
 7. Continue to hold S2 button until after 4 leds have lit up in sequence and gone out
-
-8. Wait until board turns off and then eject SD card
-
-9. Press POWER button to boot BeagleBone up off freshly written base image.
 
 
 ## Prepare Base Image
