@@ -134,10 +134,18 @@ This will clone the currently running eMMC drive to SD card as a flashable/resto
 ## Clone Image from SD to Compressed File for Distribution
 This will clone the image created on SD card from the previous section to an USB thumb drive.
 
-1. Make sure you have the SD card inserted from the previous section.
+1. SSH into BeagleBone via USB, password is 'temppwd':
 
-2. Insert a FAT formatted thumb drive into the USB port.
+`ssh ubuntu@192.168.7.2`
 
-3. Run script to shrink SD partition and generate a compressed distributable image on thumb drive:
+2. Sudo up to root, password is 'temppwd':
+
+`sudo -i`
+
+3. Make sure you have the SD card inserted from the previous section.
+
+4. Insert a FAT formatted thumb drive into the USB port.
+
+5. Run script to shrink SD partition and generate a compressed distributable image on thumb drive:
 
 `/usr/src/Kamikaze2/generate-image-from-sd.sh`
