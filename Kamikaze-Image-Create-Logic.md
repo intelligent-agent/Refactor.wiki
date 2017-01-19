@@ -68,7 +68,7 @@ This will establish the actual connection:
 ## Prepare Base Image
 Clone the Kamikaze2 git repo:
 
-    cd /usr/src && git clone http://github.com/goeland86/Kamikaze2.git
+    cd /usr/src && git clone --depth 1 http://github.com/goeland86/Kamikaze2.git
 
 Execute the prep_ubuntu.sh script to prepare the base system:
 
