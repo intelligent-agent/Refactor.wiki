@@ -20,48 +20,63 @@ This section covers the very initial steps of writing out a base clean image to 
 7. Continue to hold S2 button until after 4 leds have lit up in sequence and gone out
 
 
-## Prepare Base Image
+## Connect to board and internet
 Now that the base image has been written and booted off of we can continue to prepare the base OS for Kamikaze.
 
-1. SSH into BeagleBone via USB, password is 'temppwd':
+SSH into BeagleBone via USB, password is 'temppwd':
 
-`ssh ubuntu@192.168.7.2`
+    ssh ubuntu@192.168.7.2
 
-2. Sudo up to root, password is 'temppwd':
+Sudo up to root, password is 'temppwd':
 
-`sudo -i`
+    sudo -i
 
-3. Connect to internet
- If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
- If using wireless BeagleBone you will need to connect to the wireless access point:
+###Connect to internet
+If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
 
-3.2.1 Turn on wireless adapter:
+If using wireless BeagleBone you will need to connect to the wireless access point:
 
-`ifconfig wlan0 up`
+Turn on wireless adapter:
 
-3.2.2 Scan wireless for available access points(essid)
+    ifconfig wlan0 up
 
-`iwlist wlan0 scanning | grep ESSID:`
+Scan wireless for available access points(essid) and access type(ie: ieee)
 
-3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key s:<wireless-password>' at the end of the command:
+    iwlist wlan0 scanning | grep 'ESSID:\|IE: IEEE'
 
-`iwconfig wlan0 essid <wireless-ssid> key s:<wireless-password>`
+Connect to wireless, replace sections within <..> with actual values. Follow the starred section per your internet connection type:
 
-3.2.4 Request an DHCP lease:
+####No wireless security
 
-`dhclient wlan0`
+    iwconfig wlan0 essid <wireless-ssid>
 
-4. Clone the Kamikaze2 git repo:
+####WPA wireless
 
-`cd /usr/src && git clone http://github.com/goeland86/Kamikaze2.git`
+This command will return to the next line and wpa_passphrase will wait for you to type in the wifi passphrase followed by enter:
 
-5. Execute the prep_ubuntu.sh script to prepare the base system:
+    $ wpa_passphrase <wireless-ssid> > wpa.conf
+    <wireless-password>
 
-`cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh`
+This will establish the actual connection:
 
-6. Reboot after end of script, the script will post a message in terminal to do the same:
+    wpa_supplicant -B -Dwext -iwlan0 -cwpa.conf
 
-`reboot`
+###Request an DHCP lease:
+
+    dhclient wlan0
+
+## Prepare Base Image
+Clone the Kamikaze2 git repo:
+
+    cd /usr/src && git clone http://github.com/goeland86/Kamikaze2.git
+
+Execute the prep_ubuntu.sh script to prepare the base system:
+
+    cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
+
+Reboot after end of script, the script will post a message in terminal to do the same:
+
+    reboot
 
 
 ## Begin Kamikaze Install
