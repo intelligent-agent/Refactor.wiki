@@ -12,5 +12,9 @@
 
     nmcli dev wifi con "myssid" password "myssidpassword"
 
+## Pull DHCP with resolvers:
+
+    dhclient wlan0
+
 # Permanent connections(saved, reconnect at startup if found)
 WIP
