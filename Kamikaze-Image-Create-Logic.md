@@ -70,6 +70,10 @@ Clone the Kamikaze2 git repo:
 
     cd /usr/src && git clone --depth 1 http://github.com/goeland86/Kamikaze2.git
 
+or if you want the dev branch:
+
+    cd /usr/src && git clone --branch dev --depth 1 http://github.com/goeland86/Kamikaze2.git
+
 Execute the prep_ubuntu.sh script to prepare the base system:
 
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
