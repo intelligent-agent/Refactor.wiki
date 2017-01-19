@@ -74,7 +74,7 @@ Execute the prep_ubuntu.sh script to prepare the base system:
 
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
 
-Reboot after end of script, the script will post a message in terminal to do the same:
+Reboot after end of script while holding S2 button(on top of board near SD card socket):
 
     reboot
 
