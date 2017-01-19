@@ -13,3 +13,4 @@
     nmcli dev wifi con "myssid" password "myssidpassword"
 
 # Permanent connections(saved, reconnect at startup if found)
+WIP
