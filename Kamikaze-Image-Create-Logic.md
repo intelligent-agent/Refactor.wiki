@@ -53,7 +53,7 @@ Now that the base image has been written and booted off of we can continue to pr
 
 4. Clone the Kamikaze2 git repo:
 
-`cd /usr/src && git clone http://github.com/goeland86/Kamikaze2`
+`cd /usr/src && git clone http://github.com/goeland86/Kamikaze2.git`
 
 5. Execute the prep_ubuntu.sh script to prepare the base system:
 
