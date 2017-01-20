@@ -74,93 +74,99 @@ or if you want the dev branch:
 
     cd /usr/src && git clone --branch dev --depth 1 http://github.com/goeland86/Kamikaze2.git
 
-Execute the prep_ubuntu.sh script to prepare the base system:
+Start a script session to log output and then run the prep_ubuntu.sh script to prepare the base system then exit the script session:
 
+    script /root/prep_ubuntu.sh
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
+    exit
 
-Reboot after end of script while holding S2 button(on top of board near SD card socket):
+Reboot after end of script while holding S2 button(on top of board near SD card socket) to make sure we boot off the SD card again and not the onboard eMMC:
 
     reboot
 
 
-## Begin Kamikaze Install
+## Connect to board and internet again
 After running the Ubuntu prep and having rebooted we need to run the Kamikaze installing script next.
 
-1. SSH into BeagleBone via USB, password is 'temppwd':
+SSH into BeagleBone via USB, password is 'temppwd':
 
-`ssh ubuntu@192.168.7.2`
+    ssh ubuntu@192.168.7.2
 
-2. Sudo up to root, password is 'temppwd':
+Sudo up to root, password is 'temppwd':
 
-`sudo -i`
+    sudo -i
 
-3. Connect to internet
- If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
- If using wireless BeagleBone you will need to connect to the wireless access point:
+###Connect to internet
+If using standard BeagleBone with ethernet, plug in network cable and wait for link lights.
 
-3.2.1 Turn on wireless adapter:
+If using wireless BeagleBone you will need to connect to the wireless access point:
 
-`ifconfig wlan0 up`
+Turn on wireless adapter:
 
-3.2.2 Scan wireless for available access points(essid)
+    ifconfig wlan0 up
 
-`iwlist wlan0 scanning | grep ESSID:`
+Scan wireless for available access points(essid) and access type(ie: ieee)
 
-3.2.3 Connect to wireless, replace sections within <..> with actual values. If your wireless network does not require a security key, do not enter 'key s:<wireless-password>' at the end of the command:
+    iwlist wlan0 scanning | grep 'ESSID:\|IE: IEEE'
 
-`iwconfig wlan0 essid <wireless-ssid> key s:<wireless-password>`
+Connect to wireless, replace sections within <..> with actual values. Follow the starred section per your internet connection type:
 
-3.2.4 Request an DHCP lease:
+####No wireless security
 
-`dhclient wlan0`
+    iwconfig wlan0 essid <wireless-ssid>
 
-4. Start script to setup and install Kamikaze and related components:
+####WPA wireless
 
-`cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/make-kamikaze-2.1.sh`
+This command will return to the next line and wpa_passphrase will wait for you to type in the wifi passphrase followed by enter:
 
-5. This script will run for a while. When it eventually completes you will be prompted again to reboot:
+    $ wpa_passphrase <wireless-ssid> > wpa.conf
+    <wireless-password>
 
-`reboot`
+This will establish the actual connection:
+
+    wpa_supplicant -B -Dwext -iwlan0 -cwpa.conf
+
+###Request an DHCP lease:
+
+    dhclient wlan0
+
+## Begin Kamikaze Install
+Start script session for logging and install Kamikaze and related components:
+
+    script /root/make-kamikaze.log
+    cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/make-kamikaze-2.1.sh
+    exit
+
+This script will run for a while. When it eventually completes you will be prompted again to reboot. We are going to shut down instead:
+
+    shutdown -h now
+
+Eject the SD card after powered off to boot off the BBB eMMC instead of SD card.
+
+Press POWER to start the BeagleBone back up.
 
 
-## Create Image onto SD
-This will clone the currently running eMMC drive to SD card as a flashable/restorable snapshot.
+## Connect to board
+This will clone the setup created on SD card from the previous section to an USB thumb drive.
 
-1. SSH into BeagleBone via USB, password is 'temppwd':
+SSH into BeagleBone via USB, password is 'temppwd':
 
-`ssh ubuntu@192.168.7.2`
+    ssh ubuntu@192.168.7.2
 
-2. Sudo up to root, password is 'temppwd':
+Sudo up to root, password is 'temppwd':
 
-`sudo -i`
-
-3. Make sure you have an SD card that is 4gb or larger inserted into the BeagleBone at this point
-
-4. Run script to make an image of the running eMMC onto SD card:
-
-`/opt/scripts/tools/eMMC/beaglebone-black-make-microSD-flasher-from-eMMC.sh`
-
-5. Once this script completes the BeagleBone will shut down.
-
-6. Eject the SD card to prevent accidentally flashing the eMMC on BeagleBone startup.
-
-7. Press POWER to start the BeagleBone back up.
+    sudo -i
 
 ## Clone Image from SD to Compressed File for Distribution
-This will clone the image created on SD card from the previous section to an USB thumb drive.
+Insert the SD card that was ejected from the previous section and then insert a FAT formatted thumb drive into the USB port.
 
-1. SSH into BeagleBone via USB, password is 'temppwd':
+Run script to shrink SD partition and generate a compressed distributable image on thumb drive:
 
-`ssh ubuntu@192.168.7.2`
+    script /root/generate-image-from-sd.log
+    /usr/src/Kamikaze2/generate-image-from-sd.sh
+    exit
 
-2. Sudo up to root, password is 'temppwd':
+## Finished
+From here you can chose to either reboot the board while holding S2 again to flash the newly created image on SD card to the BeagleBone, shut down, or carry on using the BeagleBone like normally(running on whatever setup was present in eMMC).
 
-`sudo -i`
-
-3. Make sure you have the SD card inserted from the previous section.
-
-4. Insert a FAT formatted thumb drive into the USB port.
-
-5. Run script to shrink SD partition and generate a compressed distributable image on thumb drive:
-
-`/usr/src/Kamikaze2/generate-image-from-sd.sh`
+Remove the FAT formatted thumb drive and you can copy the resulting image from that for distribution to others.
