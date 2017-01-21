@@ -76,7 +76,7 @@ or if you want the dev branch:
 
 Start a script session to log output and then run the prep_ubuntu.sh script to prepare the base system then exit the script session:
 
-    script /root/prep_ubuntu.sh
+    script /root/prep_ubuntu.log
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
     exit
 
