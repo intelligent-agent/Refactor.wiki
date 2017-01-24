@@ -63,7 +63,7 @@ This will establish the actual connection:
 
 ###Request an DHCP lease:
 
-    dhclient wlan0
+    dhclient <eth0/wlan0>
 
 ## Prepare Base Image
 Clone the Kamikaze2 git repo:
@@ -128,7 +128,7 @@ This will establish the actual connection:
 
 ###Request an DHCP lease:
 
-    dhclient wlan0
+    dhclient <eth0/wlan0>
 
 ## Begin Kamikaze Install
 Start script session for logging and install Kamikaze and related components:
