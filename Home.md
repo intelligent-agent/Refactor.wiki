@@ -4,13 +4,35 @@ Note: currently just a reminder for me so I don't lose track. Will fill this out
 
 How to build Kamikaze 2.1:
 
-    flash Ubuntu console image
-    boot from Ethernet
-    change root password
-    clone repo
-    run prep_ubuntu.sh
-    reboot
-    run make-kamikaze-2.1.sh
-    run BBB-eMMC-to-SD script from /opt/script/tools/eMMC folder
-    open /boot/uEnv.txt from SD card, remove uuid entry
-    execute SD extraction script
+* flash Ubuntu https://rcn-ee.com/rootfs/2017-01-23/microsd/bone-ubuntu-16.04.1-console-armhf-2017-01-23-2gb.img.xz to an SD card
+* boot from SD with ethernet plugged in (requirement from Ubuntu, sorry!) - the distro will run from the SD card
+* login with ubuntu:temppwd credentials and execute:
+
+>     sudo su
+>     passwd # set the root password to kamikaze
+>     cd /usr/src && git clone --depth 1 https://github.com/goeland86/Kamikaze2.git
+>     cd Kamikaze2
+>     sh prep_ubuntu.sh
+>     reboot
+
+* wait for BBB to reboot, then login via SSH as root:kamikaze now
+
+>     cd /usr/src/Kamikaze2/ && make-kamikaze-2.1.sh
+>     shutdown -h now
+
+* remove SD from BBB. On a linux/MacOS machine, mount the SD card.
+* open /boot/uEnv.txt from SD card, uncomment the last line (eMMC flasher command)
+* execute SD extraction script below
+
+The extraction script that I use is very simple, extractSD.sh contains this:
+
+    #!/bin/bash
+    DISK=/dev/mmcblk0
+    DISKSIZE=`df | grep $DISK | grep p1 | awk '{print }'`
+    COUNT=`echo $DISKSIZE + 1024 | bc`
+    IMG=$2
+    dd if=$DISK bs=1kB count=$COUNT | pv | xz -c | dd of=$IMG
+
+Then I execute:
+
+>   sh extractSD.sh kamikaze2.1.img.xz
