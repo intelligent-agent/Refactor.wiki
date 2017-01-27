@@ -20,7 +20,7 @@ How to build Kamikaze 2.1:
 * wait for BBB to reboot, then login via SSH as root:kamikaze now
 
 >     script /root/make-kamikaze.log
->     cd /usr/src/Kamikaze2/ && make-kamikaze-2.1.sh
+>     cd /usr/src/Kamikaze2/ && sh make-kamikaze-2.1.sh
 >     shutdown -h now
 
 * remove SD from BBB. On a linux/MacOS machine, mount the SD card.
