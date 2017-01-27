@@ -13,11 +13,13 @@ How to build Kamikaze 2.1:
 >     passwd # set the root password to kamikaze
 >     cd /usr/src && git clone --depth 1 https://github.com/goeland86/Kamikaze2.git
 >     cd Kamikaze2
+>     script /root/prep_ubuntu.log
 >     sh prep_ubuntu.sh
 >     reboot
 
 * wait for BBB to reboot, then login via SSH as root:kamikaze now
 
+>     script /root/make-kamikaze.log
 >     cd /usr/src/Kamikaze2/ && make-kamikaze-2.1.sh
 >     shutdown -h now
 
