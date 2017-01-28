@@ -30,14 +30,23 @@ How to build Kamikaze 2.1:
 The extraction script that I use is very simple, extractSD.sh contains this:
 
 >    #!/bin/bash
+
 >    DISK=/dev/mmcblk0
+
 >    PART="$DISK""p1"
+
 >    umount $PART
+
 >    DISKSIZE=`blockdev --getsize64 $PART`
+
 >    DISKSIZE=`echo "$DISKSIZE / 1024" | bc`
+
 >    echo "Disk size is $DISKSIZE kilobytes."
+
 >    COUNT=`echo $DISKSIZE + 1024 | bc`
+
 >    IMG=$1
+
 >    dd if=$DISK bs=1kB count=$COUNT | pv | xz -c | dd of=$IMG
 
 Then I execute:
