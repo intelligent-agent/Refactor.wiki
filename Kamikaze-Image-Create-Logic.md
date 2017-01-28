@@ -5,7 +5,7 @@ This wiki page is intended to explain the overall logic and any gotchas related 
 ## Initial BeagleBoard Setup
 This section covers the very initial steps of writing out a base clean image to the BeagleBone.
 
-1. Download base image from [HERE](https://rcn-ee.com/rootfs/2017-01-23/microsd/bone-ubuntu-16.04.1-console-armhf-2017-01-23-2gb.img.xz)
+1. Download base image from [HERE](https://rcn-ee.com/rootfs/2017-01-13/microsd/bone-ubuntu-16.04.1-console-armhf-2017-01-13-2gb.img.xz)
 
 2. Download [ETCHER](https://etcher.io/) and install.
 
