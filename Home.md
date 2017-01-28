@@ -42,4 +42,4 @@ The extraction script that I use is very simple, extractSD.sh contains this:
 
 Then I execute:
 
->   sh extractSD.sh kamikaze2.1.img.xz
+>     sh extractSD.sh kamikaze2.1.img.xz
