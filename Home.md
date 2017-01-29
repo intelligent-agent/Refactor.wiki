@@ -27,19 +27,9 @@ How to build Kamikaze 2.1:
 * open /boot/uEnv.txt from SD card, uncomment the last line (eMMC flasher command)
 * execute SD extraction script below
 
-The extraction script that I use is very simple, extractSD.sh contains this:
+The extraction script that I use is very simple, now hosted here:
+https://github.com/goeland86/extractSDImage
 
->     #!/bin/bash
->     DISK=/dev/mmcblk0
->     PART="$DISK""p1"
->     umount $PART
->     DISKSIZE=`blockdev --getsize64 $PART`
->     DISKSIZE=`echo "$DISKSIZE / 1024" | bc`
->     echo "Disk size is $DISKSIZE kilobytes."
->     COUNT=`echo $DISKSIZE + 1024 | bc`
->     IMG=$1
->     dd if=$DISK bs=1kB count=$COUNT | pv | xz -c | dd of=$IMG
-
-Then I execute:
+execute as so:
 
 >     sh extractSD.sh kamikaze2.1.img.xz
