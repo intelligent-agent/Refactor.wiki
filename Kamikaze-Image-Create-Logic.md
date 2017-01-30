@@ -101,34 +101,7 @@ If using standard BeagleBone with ethernet, plug in network cable and wait for l
 
 If using wireless BeagleBone you will need to connect to the wireless access point:
 
-Turn on wireless adapter:
-
-    ifconfig wlan0 up
-
-Scan wireless for available access points(essid) and access type(ie: ieee)
-
-    iwlist wlan0 scanning | grep 'ESSID:\|IE: IEEE'
-
-Connect to wireless, replace sections within <..> with actual values. Follow the starred section per your internet connection type:
-
-####No wireless security
-
-    iwconfig wlan0 essid <wireless-ssid>
-
-####WPA wireless
-
-This command will return to the next line and wpa_passphrase will wait for you to type in the wifi passphrase followed by enter:
-
-    $ wpa_passphrase <wireless-ssid> > wpa.conf
-    <wireless-password>
-
-This will establish the actual connection:
-
-    wpa_supplicant -B -Dwext -iwlan0 -cwpa.conf
-
-###Request an DHCP lease:
-
-    dhclient <eth0/wlan0>
+    nmtui
 
 ## Begin Kamikaze Install
 Start script session for logging and install Kamikaze and related components:
