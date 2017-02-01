@@ -74,7 +74,7 @@ or if you want the dev branch:
 
     cd /usr/src && git clone --branch dev --depth 1 http://github.com/goeland86/Kamikaze2.git
 
-Start a script session to log output and then run the prep_ubuntu.sh script to prepare the base system then exit the script session:
+Run the prep_ubuntu.sh script to prepare the base system:
 
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
 
@@ -102,7 +102,7 @@ If using wireless BeagleBone you will need to connect to the wireless access poi
     nmtui
 
 ## Begin Kamikaze Install
-Start script session for logging and install Kamikaze and related components:
+Install Kamikaze and related components:
 
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/make-kamikaze-2.1.sh
 
