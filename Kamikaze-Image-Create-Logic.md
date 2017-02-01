@@ -76,9 +76,7 @@ or if you want the dev branch:
 
 Start a script session to log output and then run the prep_ubuntu.sh script to prepare the base system then exit the script session:
 
-    script /root/prep_ubuntu.log
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/prep_ubuntu.sh
-    exit
 
 Reboot after end of script while holding S2 button(on top of board near SD card socket) to make sure we boot off the SD card again and not the onboard eMMC:
 
@@ -106,9 +104,7 @@ If using wireless BeagleBone you will need to connect to the wireless access poi
 ## Begin Kamikaze Install
 Start script session for logging and install Kamikaze and related components:
 
-    script /root/make-kamikaze.log
     cd /usr/src/Kamikaze2 && /usr/src/Kamikaze2/make-kamikaze-2.1.sh
-    exit
 
 This script will run for a while. When it eventually completes you will be prompted again to reboot. We are going to shut down instead:
 
@@ -135,9 +131,7 @@ Insert the SD card that was ejected from the previous section and then insert a 
 
 Run script to shrink SD partition and generate a compressed distributable image on thumb drive:
 
-    script /root/generate-image-from-sd.log
     /usr/src/Kamikaze2/generate-image-from-sd.sh
-    exit
 
 ## Finished
 From here you can chose to either reboot the board while holding S2 again to flash the newly created image on SD card to the BeagleBone, shut down, or carry on using the BeagleBone like normally(running on whatever setup was present in eMMC).
