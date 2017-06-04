@@ -1,4 +1,4 @@
-Welcome to the Kamikaze2 wiki!
+Welcome to the Umikaze2 wiki!
 
 This page is meant for developers trying to package a new Kamikaze image.
 If you're a user and want to look for information on how to **use and configure** Kamikaze images, head on over to the [Thing-Printer wiki instead!](http://wiki.thing-printer.com/index.php?title=Kamikaze_2_1)
