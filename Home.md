@@ -5,7 +5,7 @@ If you're a user and want to look for information on how to **use and configure*
 
 How to build Kamikaze 2.1:
 
-* flash Ubuntu (from http://elinux.org/BeagleBoardUbuntu ), so far the images have been built based on https://rcn-ee.com/rootfs/2017-01-13/microsd/bone-ubuntu-16.04.1-console-armhf-2017-01-13-2gb.img.xz to an SD card
+* flash Ubuntu (from http://elinux.org/BeagleBoardUbuntu ), so far the images have been built based on https://rcn-ee.com/rootfs/2018-06-08/microsd/bone-ubuntu-18.04-console-armhf-2018-06-08-2gb.img.xz to an SD card
 * boot from SD with ethernet (or USB) plugged in (requirement from Ubuntu, sorry!) - the distro will run from the SD card
 * setup network forwarding through USB. For Ubuntu see https://elementztechblog.wordpress.com/2014/12/22/sharing-internet-using-network-over-usb-in-beaglebone-black/
 * login with ubuntu:temppwd credentials and execute:
