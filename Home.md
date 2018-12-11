@@ -3,34 +3,11 @@ Welcome to the Umikaze wiki!
 This page is meant for developers trying to package a new Kamikaze image.
 If you're a user and want to look for information on how to **use and configure** Kamikaze images, head on over to the [Thing-Printer wiki instead!](http://wiki.thing-printer.com/index.php?title=Kamikaze_2_1)
 
-How to build Kamikaze 2.1:
+How to build Kamikaze 2.2.x:
 
-* flash Ubuntu (from http://elinux.org/BeagleBoardUbuntu ), so far the images have been built based on https://rcn-ee.com/rootfs/2018-06-08/microsd/bone-ubuntu-18.04-console-armhf-2018-06-08-2gb.img.xz to an SD card
-* boot from SD with ethernet (or USB) plugged in (requirement from Ubuntu, sorry!) - the distro will run from the SD card
-* setup network forwarding through USB. For Ubuntu see https://elementztechblog.wordpress.com/2014/12/22/sharing-internet-using-network-over-usb-in-beaglebone-black/
-* login with ubuntu:temppwd credentials and execute:
+* Make sure you run on an ARM system with more than 4GB of free storage space where you intend to run the build script
+* Clone this git repository to that location.
+* Run (with sudo for chroot) the `build-image-in-chroot-end-to-end.sh` file.
+* Output will be in execution folder with filename `Umikaze-2.2.x-<tag>.img.xz`, and the file will decompress to fit exactly on a 4GB micro SD card.
+* Use [Etcher](http://etcher.io) to flash the file to an SD card and try it out.
 
->     sudo su
->     passwd # set the root password to kamikaze
->     cd /usr/src && git clone --depth 1 https://github.com/intelligent-agent/Umikaze.git
->     cd Umikaze
->     script /root/prep_ubuntu.log
->     sh prep_ubuntu.sh
->     reboot
-
-* wait for BBB to reboot, then login via SSH as root:kamikaze now
-
->     script /root/make-kamikaze.log
->     cd /usr/src/Umikaze/ && sh make-kamikaze-2.1.sh
->     shutdown -h now
-
-* remove SD from BBB. On a linux/MacOS machine, mount the SD card.
-* open /boot/uEnv.txt from SD card, uncomment the last line (eMMC flasher command)
-* execute SD extraction script below
-
-The extraction script that I use is very simple, now hosted here:
-https://github.com/goeland86/extractSDImage
-
-execute as so:
-
->     sh extractSD.sh Umikaze-<version>.img.xz
