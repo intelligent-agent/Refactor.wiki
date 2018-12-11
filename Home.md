@@ -5,7 +5,7 @@ If you're a user and want to look for information on how to **use and configure*
 
 How to build Kamikaze 2.2.x:
 
-* Make sure you run on an ARM system with more than 4GB of free storage space where you intend to run the build script
+* Make sure you run on an ARMv7 system with more than 4GB of free storage space where you intend to run the build script
 * Clone this git repository to that location.
 * Run (with sudo for chroot) the `build-image-in-chroot-end-to-end.sh` file.
 * Output will be in execution folder with filename `Umikaze-2.2.x-<tag>.img.xz`, and the file will decompress to fit exactly on a 4GB micro SD card.
